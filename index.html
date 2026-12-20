@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KS10 Fitness Studio | Motihari's Premier Strength & Conditioning Club</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Luxury Editorial Serif (matches KS10 logo) + Crisp Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ksBlack: '#070709',
+            ksSurface: '#111115',
+            ksCard: '#16161B',
+            ksSilver: '#E4E4E7',
+            ksMuted: '#9A9AA6',
+            ksBorder: 'rgba(255, 255, 255, 0.09)',
+          },
+          fontFamily: {
+            brand: ['"Cinzel"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-pro: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #070709;
+      color: #F4F4F6;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Architectural Depth Grid */
+    .ambient-grid {
+      background-image:
+        radial-gradient(circle at 75% 15%, rgba(255, 255, 255, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 15% 65%, rgba(180, 190, 210, 0.05) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    }
+
+    /* Top Scroll Progress Indicator */
+    #scrollBar {
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    /* Frosted Dark Luxury Navbar */
+    .ks-nav {
+      background: rgba(7, 7, 9, 0.78);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* 3D Interactive Stage */
+    .stage-3d {
+      perspective: 1100px;
+    }
+
+    /* Interactive 3D Metallic Membership Card */
+    .ks-card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.25s var(--ease-pro), box-shadow 0.35s var(--ease-pro);
+      background: linear-gradient(135deg, #1E1E24 0%, #0D0D11 52%, #1A1A21 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 30px 70px -20px rgba(0, 0, 0, 0.85),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      will-change: transform;
+    }
+
+    .ks-card-3d .card-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgba(255, 255, 255, 0.16), transparent 55%);
+      transition: opacity 0.3s ease;
+    }
+
+    .layer-z-1 { transform: translateZ(26px); }
+    .layer-z-2 { transform: translateZ(44px); }
+
+    /* Gentle Mobile Ambient 3D Float */
+    @keyframes float3D {
+      0%, 100% { transform: rotateX(4deg) rotateY(-5deg) translateY(0px); }
+      50% { transform: rotateX(-3deg) rotateY(5deg) translateY(-8px); }
+    }
+    .auto-float-3d {
+      animation: float3D 7s ease-in-out infinite;
+    }
+
+    /* 3D Tilt Surface Cards */
+    .tilt-surface {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.28s var(--ease-pro), border-color 0.3s ease, box-shadow 0.35s var(--ease-pro);
+      will-change: transform;
+    }
+    .tilt-surface:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Crisp Silver Metallic Text */
+    .silver-gradient {
+      background: linear-gradient(180deg, #FFFFFF 0%, #D4D4D8 55%, #8E8E98 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Tactile Press Physics */
+    .ks-btn {
+      transition: transform 0.2s var(--ease-pro), background-color 0.2s ease, box-shadow 0.25s var(--ease-pro);
+    }
+    .ks-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease-pro), transform 0.7s var(--ease-pro);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smooth AI Concierge Drawer */
+    #ksAiBox {
+      transform-origin: bottom right;
+      transition: opacity 0.26s var(--ease-pro), transform 0.34s var(--ease-pro), visibility 0.26s;
+    }
+    #ksAiBox.chat-closed {
+      opacity: 0;
+      transform: translateY(16px) scale(0.95);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #ksAiBox.chat-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      visibility: visible;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased ambient-grid pb-24 md:pb-0 selection:bg-white selection:text-black">
+
+  <!-- TOP SCROLL PROGRESS LINE -->
+  <div class="fixed top-0 inset-x-0 z-50 h-[2px] bg-white/5">
+    <div id="scrollBar" class="h-full bg-gradient-to-r from-zinc-500 via-white to-zinc-300"></div>
+  </div>
+
+  <!-- 1. LUXURY MINIMAL NAVBAR -->
+  <header class="sticky top-0 z-40 ks-nav">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 h-18 py-3.5 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-zinc-900 border border-white/20 flex items-center justify-center shadow-inner">
+          <span class="font-brand font-bold text-xs tracking-wider text-white">KS10</span>
+        </div>
+        <div class="leading-tight">
+          <p class="font-brand font-bold text-base sm:text-lg tracking-[0.14em] text-white">KS10</p>
+          <p class="text-[9px] font-semibold uppercase tracking-[0.28em] text-ksMuted">Fitness Studio</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.14em] text-ksMuted">
+        <a href="#zones" class="hover:text-white transition">Club Zones</a>
+        <a href="#calculator" class="hover:text-white transition">Body Check</a>
+        <a href="#membership" class="hover:text-white transition">Membership</a>
+      </nav>
+
+      <a href="#vip-pass" class="ks-btn whitespace-nowrap bg-white hover:bg-zinc-200 text-black text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full">
+        Book VIP Tour
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. HERO WITH INTERACTIVE 3D METALLIC KS10 BLACK CARD -->
+  <section class="px-5 md:px-8 pt-12 pb-16 md:pt-20 md:pb-24 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Editorial Copy -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2.5 bg-white/[0.04] border border-white/10 px-4 py-1.5 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-300">Motihari's Newest & Largest Fitness Studio</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl md:text-[4.2rem] font-extrabold mt-6 leading-[1.03] tracking-[-0.03em]">
+          <span class="silver-gradient">Elevate Your</span><br />
+          <span class="text-white">Standard of Fitness.</span>
+        </h1>
+
+        <p class="text-ksMuted mt-6 text-base sm:text-lg max-w-xl leading-relaxed">
+          Experience next-generation strength machinery, dedicated studio conditioning, certified coaching, and a 24/7 AI Fitness Concierge — built for Motihari's most serious transformations.
+        </p>
+
+        <div class="mt-9 flex flex-col sm:flex-row gap-3.5">
+          <a href="#vip-pass" class="ks-btn text-center bg-white hover:bg-zinc-200 text-black font-bold px-8 py-4 rounded-full text-sm tracking-wide shadow-[0_12px_32px_rgba(255,255,255,0.16)]">
+            Claim Free VIP Trial Pass →
+          </a>
+          <a href="#zones" class="ks-btn text-center bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-white font-semibold px-8 py-4 rounded-full text-sm tracking-wide">
+            Explore The Studio
+          </a>
+        </div>
+
+        <!-- Crisp Monochrome Metrics -->
+        <div class="mt-12 pt-8 border-t border-white/10 grid grid-cols-3 gap-5 max-w-lg">
+          <div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Pro</p>
+            <p class="text-xs text-ksMuted mt-1">Biomechanics Floor</p>
+          </div>
+          <div class="border-l border-white/10 pl-5">
+            <p class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Studio</p>
+            <p class="text-xs text-ksMuted mt-1">Strength + Functional</p>
+          </div>
+          <div class="border-l border-white/10 pl-5">
+            <p class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">24/7</p>
+            <p class="text-xs text-ksMuted mt-1">AI Fitness Concierge</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: INTERACTIVE 3D METALLIC KS10 BLACK MEMBERSHIP CARD -->
+      <div class="lg:col-span-5 stage-3d flex flex-col items-center">
+        <div id="hero3DCard" class="ks-card-3d auto-float-3d relative w-full max-w-[390px] aspect-[1.58/1] rounded-[26px] p-6 sm:p-7 flex flex-col justify-between cursor-pointer select-none">
+          <div class="card-glare"></div>
+
+          <!-- Top Row (Elevated in 3D Z-space) -->
+          <div class="layer-z-1 flex items-start justify-between">
+            <div>
+              <p class="font-brand text-2xl sm:text-3xl font-bold tracking-[0.14em] silver-gradient">KS10</p>
+              <p class="text-[9px] font-semibold uppercase tracking-[0.32em] text-zinc-400 mt-0.5">Fitness Studio</p>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] border border-white/20 bg-white/5 text-zinc-200 px-3 py-1 rounded-full">
+              VIP Pass
+            </span>
+          </div>
+
+          <!-- Center Subtle Metallic Chip -->
+          <div class="layer-z-2 my-auto flex items-center justify-between">
+            <div class="w-11 h-8 rounded-lg bg-gradient-to-br from-zinc-200 via-zinc-400 to-zinc-600 opacity-85 border border-white/40 flex items-center justify-center">
+              <div class="w-7 h-5 border border-black/30 rounded-sm"></div>
+            </div>
+            <p class="text-[11px] font-medium tracking-[0.22em] text-zinc-400 uppercase">Motihari • Flagship</p>
+          </div>
+
+          <!-- Bottom Row -->
+          <div class="layer-z-1 flex items-end justify-between border-t border-white/10 pt-3.5">
+            <div>
+              <p class="text-[9px] uppercase tracking-[0.22em] text-zinc-500">Access Tier</p>
+              <p class="text-xs sm:text-sm font-semibold text-white tracking-wide mt-0.5">All-Zone Club & Studio</p>
+            </div>
+            <p class="text-[11px] font-bold text-emerald-400 tracking-wider uppercase">● Active 2026</p>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-ksMuted mt-5 tracking-wide flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+          Interactive 3D Club Pass &nbsp;•&nbsp; Tap or hover to tilt
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CINEMATIC STUDIO SHOWCASE BANNER -->
+  <section class="px-5 md:px-8 pb-14 max-w-6xl mx-auto reveal">
+    <div class="relative rounded-[30px] overflow-hidden border border-white/10 h-[280px] sm:h-[400px] group">
+      <img
+        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85"
+        alt="KS10 Flagship Training Floor"
+        class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition duration-1000"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-ksBlack via-ksBlack/35 to-transparent"></div>
+      <div class="absolute bottom-6 sm:bottom-9 inset-x-6 sm:inset-x-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-zinc-300">Built Without Compromise</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1 tracking-tight">Expansive AC Floor. Zero Crowding.</h2>
+        </div>
+        <a href="#vip-pass" class="ks-btn shrink-0 bg-white text-black text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-full text-center">
+          Schedule Floor Tour →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CLUB ZONES (3D TILT GLASS-METAL CARDS) -->
+  <section id="zones" class="px-5 md:px-8 py-14 max-w-6xl mx-auto reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-ksMuted">Inside KS10 Studio</p>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight silver-gradient mt-1.5">Four Dedicated Zones.</h2>
+      </div>
+      <p class="text-sm text-ksMuted max-w-md">Engineered for beginners, athletes, and everyday professionals who value clean equipment and expert coaching.</p>
+    </div>
+
+    <div class="stage-3d grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="tilt-card tilt-surface rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-bold text-zinc-500 tracking-widest">01</p>
+          <h3 class="text-xl font-bold text-white mt-3">Pro Strength Floor</h3>
+          <p class="text-sm text-ksMuted mt-2 leading-relaxed">Commercial-grade plate-loaded machines, squat racks, Olympic bars, and heavy dumbbell lineups.</p>
+        </div>
+        <p class="text-[11px] font-semibold uppercase tracking-widest text-zinc-300 mt-6 pt-4 border-t border-white/10">Hypertrophy & Power</p>
+      </div>
+
+      <div class="tilt-card tilt-surface rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-bold text-zinc-500 tracking-widest">02</p>
+          <h3 class="text-xl font-bold text-white mt-3">Studio & Functional</h3>
+          <p class="text-sm text-ksMuted mt-2 leading-relaxed">Open athletic turf, kettlebells, HIIT conditioning, mobility flows, and group studio energy.</p>
+        </div>
+        <p class="text-[11px] font-semibold uppercase tracking-widest text-zinc-300 mt-6 pt-4 border-t border-white/10">Fat Loss & Agility</p>
+      </div>
+
+      <div class="tilt-card tilt-surface rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-bold text-zinc-500 tracking-widest">03</p>
+          <h3 class="text-xl font-bold text-white mt-3">Cardio Theatre</h3>
+          <p class="text-sm text-ksMuted mt-2 leading-relaxed">High-incline treadmills, ellipticals, spin bikes, and endurance stations in a chilled AC atmosphere.</p>
+        </div>
+        <p class="text-[11px] font-semibold uppercase tracking-widest text-zinc-300 mt-6 pt-4 border-t border-white/10">Heart & Stamina</p>
+      </div>
+
+      <div class="tilt-card tilt-surface rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-bold text-zinc-500 tracking-widest">04</p>
+          <h3 class="text-xl font-bold text-white mt-3">Personal Coaching</h3>
+          <p class="text-sm text-ksMuted mt-2 leading-relaxed">1-on-1 certified trainers, realistic Indian veg/non-veg nutrition charts, and weekly body check-ins.</p>
+        </div>
+        <p class="text-[11px] font-semibold uppercase tracking-widest text-zinc-300 mt-6 pt-4 border-t border-white/10">Guided Results</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SMART BMI & DAILY PROTEIN ESTIMATOR -->
+  <section id="calculator" class="px-5 md:px-8 py-14 max-w-6xl mx-auto reveal">
+    <div class="tilt-surface rounded-[32px] p-6 sm:p-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Inputs -->
+        <div class="lg:col-span-6">
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-zinc-400">Instant Assessment</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">BMI & Daily Protein Check</h2>
+          <p class="text-sm text-ksMuted mt-2">Enter your stats to unlock your daily protein target, estimated calories, and ideal KS10 training plan.</p>
+
+          <div class="mt-6 space-y-4">
+            <div class="grid grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Height (cm)</label>
+                <input id="bmiHeight" type="number" value="175" min="120" max="230"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-ksBlack border border-white/15 text-base font-bold text-white focus:border-white outline-none transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Weight (kg)</label>
+                <input id="bmiWeight" type="number" value="75" min="30" max="180"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-ksBlack border border-white/15 text-base font-bold text-white focus:border-white outline-none transition" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-300 mb-2">Your Goal</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setGoal('Fat Loss', this)" class="goal-pill ks-btn bg-white text-black text-xs font-bold py-3 rounded-full">Fat Loss</button>
+                <button type="button" onclick="setGoal('Muscle Gain', this)" class="goal-pill ks-btn bg-white/[0.05] text-zinc-300 border border-white/10 hover:border-white/30 text-xs font-bold py-3 rounded-full">Muscle Gain</button>
+                <button type="button" onclick="setGoal('Athletic Fitness', this)" class="goal-pill ks-btn bg-white/[0.05] text-zinc-300 border border-white/10 hover:border-white/30 text-xs font-bold py-3 rounded-full">Athletic</button>
+              </div>
+            </div>
+
+            <button type="button" onclick="computeStats()"
+              class="ks-btn w-full bg-white hover:bg-zinc-200 text-black font-bold py-3.5 rounded-full text-sm">
+              Calculate My Targets
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Dashboard -->
+        <div class="lg:col-span-6 bg-ksBlack/90 border border-white/10 rounded-[26px] p-6 sm:p-7">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-ksMuted">BMI Index</p>
+              <p id="bmiOut" class="text-5xl font-extrabold text-white mt-1 tracking-tight">24.5</p>
+            </div>
+            <span id="bmiTag" class="bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold px-4 py-1.5 rounded-full">Healthy Range</span>
+          </div>
+
+          <!-- Clean Spectrum Bar -->
+          <div class="mt-5">
+            <div class="h-2 rounded-full bg-gradient-to-r from-sky-400 via-emerald-400 via-amber-400 to-rose-500"></div>
+            <div class="relative h-4 mt-1">
+              <span id="bmiPin" class="absolute top-0 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.9)] transition-all duration-500" style="left: 48%;"></span>
+            </div>
+            <div class="flex justify-between text-[10px] font-semibold text-ksMuted">
+              <span>Underweight</span>
+              <span>Healthy</span>
+              <span>Overweight</span>
+              <span>Obese</span>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 gap-3">
+            <div class="bg-ksSurface border border-white/10 rounded-2xl p-4">
+              <p class="text-[11px] text-ksMuted">Daily Protein</p>
+              <p id="proteinOut" class="text-2xl font-extrabold text-white mt-1">120 g / day</p>
+            </div>
+            <div class="bg-ksSurface border border-white/10 rounded-2xl p-4">
+              <p class="text-[11px] text-ksMuted">Daily Calories</p>
+              <p id="calOut" class="text-2xl font-extrabold text-white mt-1">1,900 kcal</p>
+            </div>
+          </div>
+
+          <p id="planHint" class="text-xs sm:text-sm text-ksMuted mt-4 leading-relaxed">
+            Recommended: 45 mins compound strength training + 15 mins studio conditioning with high-protein Indian meals.
+          </p>
+
+          <button type="button" onclick="jumpToTrial()"
+            class="ks-btn mt-5 w-full bg-white/10 hover:bg-white hover:text-black border border-white/15 text-white font-semibold py-3.5 rounded-full text-xs sm:text-sm">
+            Book Free KS10 Consultation With This Goal →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MEMBERSHIP TIERS (INAUGURAL LUXURY STRUCTURE) -->
+  <section id="membership" class="px-5 md:px-8 py-14 max-w-6xl mx-auto reveal">
+    <div class="text-center max-w-xl mx-auto">
+      <p class="text-xs font-bold uppercase tracking-[0.24em] text-ksMuted">Club Memberships</p>
+      <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight silver-gradient mt-2">Choose Your Access.</h2>
+      <p class="text-sm text-ksMuted mt-2.5">Inaugural founding-member offers available — tap any tier to unlock current fees directly on WhatsApp.</p>
+    </div>
+
+    <div class="stage-3d mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Tier 1 -->
+      <div class="tilt-card tilt-surface rounded-[28px] p-8 flex flex-col justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ksMuted">01 • Flexible</span>
+          <h3 class="text-2xl font-bold text-white mt-3">Monthly Club Pass</h3>
+          <p class="text-xs text-zinc-400 mt-1.5">Ideal for testing the KS10 atmosphere</p>
+
+          <ul class="mt-6 space-y-3 text-sm text-zinc-300">
+            <li class="flex items-center gap-2.5"><span class="text-white">✓</span> Full Strength & Cardio Floor</li>
+            <li class="flex items-center gap-2.5"><span class="text-white">✓</span> General Floor Trainer Guidance</li>
+            <li class="flex items-center gap-2.5"><span class="text-white">✓</span> Locker & AC Studio Access</li>
+          </ul>
+        </div>
+        <button type="button" onclick="selectTier('Monthly Club Pass (Inaugural Offer)')"
+          class="ks-btn mt-8 w-full bg-white/10 hover:bg-white hover:text-black border border-white/15 text-white font-bold py-3.5 rounded-full text-xs uppercase tracking-wider">
+          Unlock Monthly Fee →
+        </button>
+      </div>
+
+      <!-- Tier 2 (Flagship Featured) -->
+      <div class="tilt-card rounded-[28px] p-8 flex flex-col justify-between bg-gradient-to-b from-zinc-100 to-zinc-300 text-black shadow-[0_24px_60px_rgba(255,255,255,0.12)]">
+        <div>
+          <span class="inline-block bg-black text-white text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full">Most Popular</span>
+          <h3 class="text-2xl font-extrabold text-black mt-4">90-Day Transformation</h3>
+          <p class="text-xs text-zinc-700 mt-1.5">Best value for serious body recomposition</p>
+
+          <ul class="mt-6 space-y-3 text-sm text-zinc-800 font-medium">
+            <li class="flex items-center gap-2.5"><span>✓</span> All-Zone Strength, Cardio & Studio</li>
+            <li class="flex items-center gap-2.5"><span>✓</span> Custom Indian Diet & Workout Split</li>
+            <li class="flex items-center gap-2.5"><span>✓</span> Monthly Progress Assessment</li>
+            <li class="flex items-center gap-2.5"><span>✓</span> Priority Inaugural Founding Rate</li>
+          </ul>
+        </div>
+        <button type="button" onclick="selectTier('90-Day Transformation (Founding Offer)')"
+          class="ks-btn mt-8 w-full bg-black hover:bg-zinc-800 text-white font-bold py-3.5 rounded-full text-xs uppercase tracking-wider">
+          Get Inaugural 3-Month Rate →
+        </button>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="tilt-card tilt-surface rounded-[28px] p-8 flex flex-col justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ksMuted">03 • Elite 1-on-1</span>
+          <h3 class="text-2xl font-bold text-white mt-3">Personal Coaching</h3>
+          <p class="text-xs text-zinc-400 mt-1.5">Dedicated trainer for fastest safe results</p>
+
+          <ul class="mt-6 space-y-3 text-sm text-zinc-300">
+            <li class="flex items-center gap-2.5"><span class="text-white">✓</span> Dedicated Certified Coach Every Session</li>
+            <li class="flex items-center gap-2.5"><span class="text-white">✓</span> Daily Form, Macro & Step Tracking</li>
+            <li class="flex items-center gap-2.5"><span class="text-white">✓</span> Injury-Safe Strength & Mobility Plan</li>
+          </ul>
+        </div>
+        <button type="button" onclick="selectTier('1-on-1 Personal Coaching')"
+          class="ks-btn mt-8 w-full bg-white/10 hover:bg-white hover:text-black border border-white/15 text-white font-bold py-3.5 rounded-full text-xs uppercase tracking-wider">
+          Inquire About PT →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. VIP TOUR & INSTANT WHATSAPP PASS FORM -->
+  <section id="vip-pass" class="px-5 md:px-8 py-14 max-w-4xl mx-auto reveal">
+    <div class="tilt-surface rounded-[34px] p-7 sm:p-11">
+      <div class="text-center max-w-lg mx-auto">
+        <p class="text-xs font-bold uppercase tracking-[0.24em] text-zinc-400">Complimentary Studio Visit</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">Claim Your KS10 VIP Pass</h2>
+        <p class="text-sm text-ksMuted mt-2">Select your preferred slot and goal — get instant confirmation directly from KS10 Fitness Studio on WhatsApp.</p>
+      </div>
+
+      <form id="ksPassForm" class="mt-8 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Full Name</label>
+            <input id="memberName" type="text" required placeholder="e.g. Aryan Verma"
+              class="w-full px-4 py-3.5 rounded-2xl bg-ksBlack border border-white/15 text-sm text-white placeholder:text-zinc-600 focus:border-white outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Primary Goal</label>
+            <select id="memberGoal"
+              class="w-full px-4 py-3.5 rounded-2xl bg-ksBlack border border-white/15 text-sm font-medium text-white focus:border-white outline-none transition">
+              <option value="Fat Loss">Fat Loss & Conditioning</option>
+              <option value="Muscle Gain">Muscle Gain & Strength</option>
+              <option value="Athletic Fitness">Athletic Fitness & Stamina</option>
+              <option value="Personal Coaching">1-on-1 Personal Coaching</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-2">Preferred Batch</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" onclick="pickBatch(this, 'Morning Batch')" class="batch-opt ks-btn bg-white text-black text-xs font-bold py-3.5 rounded-full">Morning Batch</button>
+            <button type="button" onclick="pickBatch(this, 'Afternoon Batch')" class="batch-opt ks-btn bg-white/[0.05] text-zinc-300 border border-white/10 hover:border-white/30 text-xs font-bold py-3.5 rounded-full">Afternoon Batch</button>
+            <button type="button" onclick="pickBatch(this, 'Evening Batch')" class="batch-opt ks-btn bg-white/[0.05] text-zinc-300 border border-white/10 hover:border-white/30 text-xs font-bold py-3.5 rounded-full">Evening Batch</button>
+          </div>
+        </div>
+
+        <input id="tierField" type="hidden" value="Free VIP Studio Tour & Trial" />
+
+        <button type="submit"
+          class="ks-btn w-full bg-white hover:bg-zinc-200 text-black font-extrabold py-4 rounded-full text-sm tracking-wide shadow-[0_12px_32px_rgba(255,255,255,0.14)]">
+          Confirm VIP Pass on WhatsApp →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-ksBlack text-center py-10 px-5 text-xs text-ksMuted mt-6">
+    <p class="font-brand text-xl tracking-[0.18em] text-white">KS10</p>
+    <p class="text-[10px] uppercase tracking-[0.26em] text-zinc-500 mt-0.5">Fitness Studio • Motihari</p>
+    <p class="mt-3">Direct Desk: +91 74796 82701</p>
+    <p class="mt-2.5 text-zinc-600">Interactive Custom Sample Crafted by Grooty Studio.</p>
+  </footer>
+
+  <!-- MOBILE STICKY ACTION BAR -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 ks-nav px-4 py-3 flex gap-2.5">
+    <a href="tel:+917479682701" class="ks-btn flex-1 text-center bg-white/10 border border-white/15 text-white font-bold text-xs py-3 rounded-full">
+      Call Studio
+    </a>
+    <a href="#vip-pass" class="ks-btn flex-1 text-center bg-white text-black font-bold text-xs py-3 rounded-full">
+      Book VIP Pass
+    </a>
+  </div>
+
+  <!-- 8. LIVE 24/7 KS10 AI CONCIERGE -->
+  <div class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50">
+    <div id="ksAiBox" class="chat-closed mb-3 w-[320px] sm:w-[375px] bg-ksSurface border border-white/15 rounded-[26px] shadow-[0_28px_70px_rgba(0,0,0,0.85)] overflow-hidden">
+      <div class="bg-ksBlack border-b border-white/10 px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center font-brand font-bold text-[10px]">KS10</span>
+          <div>
+            <p class="text-sm font-bold text-white flex items-center gap-1.5">
+              KS10 AI Concierge
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            </p>
+            <p class="text-[11px] text-ksMuted">24/7 Membership & Fitness Desk</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleKsChat()" class="ks-btn w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div id="ksChatMessages" class="p-4 h-64 overflow-y-auto space-y-2.5 text-[12.5px] bg-ksBlack/60">
+        <div class="bg-ksCard border border-white/10 text-zinc-200 px-3.5 py-2.5 rounded-2xl rounded-tl-md max-w-[88%] leading-relaxed">
+          Welcome to KS10 Fitness Studio! Main aapka 24/7 AI Concierge hoon. Inaugural membership offers, VIP floor tour, ya fat-loss/muscle-gain plan ke baare mein kuch bhi poochiye.
+        </div>
+      </div>
+
+      <!-- Quick Prompt Chips -->
+      <div class="px-3 py-2 bg-ksSurface border-t border-white/10 flex gap-1.5 overflow-x-auto">
+        <button type="button" onclick="sendKsQuestion('KS10 ka inaugural membership offer aur trial kaise milega?')" class="ks-btn whitespace-nowrap text-[11px] bg-white/10 hover:bg-white/20 text-white font-medium px-3 py-1.5 rounded-full">Inaugural Offer?</button>
+        <button type="button" onclick="sendKsQuestion('Fat loss ke liye best veg protein diet aur workout tip do')" class="ks-btn whitespace-nowrap text-[11px] bg-white/10 hover:bg-white/20 text-white font-medium px-3 py-1.5 rounded-full">Fat Loss Tip?</button>
+        <button type="button" onclick="sendKsQuestion('Studio mein kya kya facilities hain?')" class="ks-btn whitespace-nowrap text-[11px] bg-white/10 hover:bg-white/20 text-white font-medium px-3 py-1.5 rounded-full">Club Zones?</button>
+      </div>
+
+      <form id="ksChatForm" class="p-2.5 bg-ksBlack border-t border-white/10 flex items-center gap-2">
+        <input id="ksChatInput" type="text" placeholder="Ask about trial, offers, diet..."
+          class="flex-1 bg-ksSurface border border-white/10 rounded-full px-4 py-2.5 text-xs text-white placeholder:text-zinc-500 outline-none focus:border-white/40" />
+        <button id="ksSendBtn" type="submit" class="ks-btn bg-white hover:bg-zinc-200 text-black font-bold text-xs px-4 py-2.5 rounded-full">
+          Send
+        </button>
+      </form>
+    </div>
+
+    <button type="button" onclick="toggleKsChat()"
+      class="ks-btn ml-auto flex items-center gap-2.5 bg-white hover:bg-zinc-200 text-black font-bold text-xs sm:text-sm px-5 py-3.5 rounded-full shadow-[0_14px_35px_rgba(255,255,255,0.22)]">
+      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      Ask KS10 AI
+    </button>
+  </div>
+
+  <!-- GPU-OPTIMIZED 3D & INTERACTION SCRIPT -->
+  <script>
+    const ksPhone = "917479682701";
+    let selectedBatch = "Morning Batch";
+    let activeGoal = "Fat Loss";
+
+    // 1. Scroll Progress Bar
+    const scrollBar = document.getElementById("scrollBar");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const pct = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+      scrollBar.style.transform = `scaleX(${pct})`;
+    }, { passive: true });
+
+    // 2. Interactive 3D Metallic Card Tilt (Desktop Mouse + Smooth Touch)
+    const heroCard = document.getElementById("hero3DCard");
+    if (heroCard) {
+      const applyCardTilt = (clientX, clientY) => {
+        const rect = heroCard.getBoundingClientRect();
+        const x = (clientX - rect.left) / rect.width;
+        const y = (clientY - rect.top) / rect.height;
+        const rotY = (x - 0.5) * 20;
+        const rotX = (0.5 - y) * 16;
+        heroCard.classList.remove("auto-float-3d");
+        heroCard.style.setProperty("--mx", `${x * 100}%`);
+        heroCard.style.setProperty("--my", `${y * 100}%`);
+        heroCard.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.02, 1.02, 1.02)`;
+      };
+
+      const resetCardTilt = () => {
+        heroCard.style.transform = "";
+        heroCard.classList.add("auto-float-3d");
+      };
+
+      heroCard.addEventListener("mousemove", e => applyCardTilt(e.clientX, e.clientY));
+      heroCard.addEventListener("mouseleave", resetCardTilt);
+      heroCard.addEventListener("touchmove", e => {
+        if (e.touches[0]) applyCardTilt(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      heroCard.addEventListener("touchend", resetCardTilt);
+    }
+
+    // 3. Subtle 3D Tilt on Zone & Membership Cards (Desktop Only for Zero Mobile Jank)
+    if (window.matchMedia("(hover: hover)").matches) {
+      document.querySelectorAll(".tilt-card").forEach(card => {
+        card.addEventListener("mousemove", e => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `rotateX(${-y * 7}deg) rotateY(${x * 7}deg) translateY(-4px)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+
+    // 4. BMI & Protein Estimator
+    function setGoal(g, btn) {
+      activeGoal = g;
+      document.querySelectorAll(".goal-pill").forEach(b => {
+        b.className = "goal-pill ks-btn bg-white/[0.05] text-zinc-300 border border-white/10 hover:border-white/30 text-xs font-bold py-3 rounded-full";
+      });
+      btn.className = "goal-pill ks-btn bg-white text-black text-xs font-bold py-3 rounded-full";
+      computeStats();
+    }
+
+    function computeStats() {
+      const h = parseFloat(document.getElementById("bmiHeight").value);
+      const w = parseFloat(document.getElementById("bmiWeight").value);
+      if (!h || !w || h < 100 || w < 25) return;
+
+      const bmi = (w / ((h / 100) ** 2)).toFixed(1);
+      document.getElementById("bmiOut").textContent = bmi;
+      document.getElementById("bmiPin").style.left = Math.min(94, Math.max(6, ((bmi - 15) / 20) * 100)) + "%";
+
+      const tag = document.getElementById("bmiTag");
+      if (bmi < 18.5) {
+        tag.textContent = "Underweight";
+        tag.className = "bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold px-4 py-1.5 rounded-full";
+      } else if (bmi < 25) {
+        tag.textContent = "Healthy Range";
+        tag.className = "bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold px-4 py-1.5 rounded-full";
+      } else if (bmi < 30) {
+        tag.textContent = "Overweight";
+        tag.className = "bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold px-4 py-1.5 rounded-full";
+      } else {
+        tag.textContent = "High BMI";
+        tag.className = "bg-rose-500/15 border border-rose-400/30 text-rose-300 text-xs font-bold px-4 py-1.5 rounded-full";
+      }
+
+      let pMult = 1.6, calShift = -350;
+      const hint = document.getElementById("planHint");
+      if (activeGoal === "Muscle Gain") {
+        pMult = 1.8; calShift = 300;
+        hint.textContent = "Recommended: 4–5 days progressive overload on our Pro Strength Floor + high-protein Indian meals (paneer, eggs, soya, whey).";
+      } else if (activeGoal === "Athletic Fitness") {
+        pMult = 1.5; calShift = 0;
+        hint.textContent = "Recommended: Mix of compound lifts + Studio Functional turf conditioning for stamina, speed, and lean aesthetics.";
+      } else {
+        hint.textContent = "Recommended: 45 mins strength training + 15 mins cardio/studio conditioning in a clean calorie deficit.";
+      }
+
+      document.getElementById("proteinOut").textContent = `${Math.round(w * pMult)} g / day`;
+      document.getElementById("calOut").textContent = `${Math.max(1400, Math.round(w * 30) + calShift).toLocaleString("en-IN")} kcal`;
+    }
+
+    function jumpToTrial() {
+      document.getElementById("memberGoal").value = activeGoal;
+      document.getElementById("vip-pass").scrollIntoView({ behavior: "smooth" });
+    }
+    computeStats();
+
+    // 5. Tier & Batch Pickers
+    function selectTier(label) {
+      document.getElementById("tierField").value = label;
+      if (label.includes("Personal")) document.getElementById("memberGoal").value = "Personal Coaching";
+      document.getElementById("vip-pass").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function pickBatch(btn, batchText) {
+      selectedBatch = batchText;
+      document.querySelectorAll(".batch-opt").forEach(b => {
+        b.className = "batch-opt ks-btn bg-white/[0.05] text-zinc-300 border border-white/10 hover:border-white/30 text-xs font-bold py-3.5 rounded-full";
+      });
+      btn.className = "batch-opt ks-btn bg-white text-black text-xs font-bold py-3.5 rounded-full";
+    }
+
+    // 6. WhatsApp VIP Pass Submission
+    document.getElementById("ksPassForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("memberName").value.trim();
+      const goal = document.getElementById("memberGoal").value;
+      const tier = document.getElementById("tierField").value;
+      const btn = this.querySelector('button[type="submit"]');
+
+      btn.textContent = "Opening WhatsApp...";
+      const msg = `Hi KS10 Fitness Studio! Mera naam ${name} hai. Mujhe club visit / inaugural membership details chahiye:\n• Goal: ${goal}\n• Preferred Batch: ${selectedBatch}\n• Interest: ${tier}`;
+      window.open(`https://wa.me/${ksPhone}?text=${encodeURIComponent(msg)}`, "_blank");
+
+      setTimeout(() => {
+        btn.textContent = "Confirm VIP Pass on WhatsApp →";
+        this.reset();
+      }, 2400);
+    });
+
+    // 7. GPU Scroll Reveal
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+    // 8. Live Gemini AI Concierge
+    function toggleKsChat() {
+      const box = document.getElementById("ksAiBox");
+      const closed = box.classList.contains("chat-closed");
+      box.classList.toggle("chat-closed", !closed);
+      box.classList.toggle("chat-open", closed);
+    }
+
+    function addKsMsg(text, isUser) {
+      const box = document.getElementById("ksChatMessages");
+      const div = document.createElement("div");
+      div.className = isUser
+        ? "bg-white text-black font-medium px-3.5 py-2.5 rounded-2xl rounded-tr-md ml-auto max-w-[85%] leading-relaxed"
+        : "bg-ksCard border border-white/10 text-zinc-200 px-3.5 py-2.5 rounded-2xl rounded-tl-md max-w-[88%] leading-relaxed";
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    async function sendKsQuestion(qText) {
+      const text = qText.trim();
+      if (!text) return;
+      const btn = document.getElementById("ksSendBtn");
+      addKsMsg(text, true);
+      const loader = addKsMsg("Typing...", false);
+      btn.disabled = true;
+      btn.textContent = "...";
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+        loader.textContent = res.ok
+          ? data.reply
+          : (data.error || "Abhi AI server busy hai — neeche VIP Pass form se seedha KS10 WhatsApp par jud jaayein.");
+      } catch (err) {
+        loader.textContent = "Neeche VIP Pass form se seedha KS10 Fitness Studio ke WhatsApp par jud jaayein.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send";
+        const box = document.getElementById("ksChatMessages");
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    document.getElementById("ksChatForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const input = document.getElementById("ksChatInput");
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = "";
+      sendKsQuestion(q);
+    });
+  </script>
+</body>
+</html>
